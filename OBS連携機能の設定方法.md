@@ -30,62 +30,56 @@ OBSwebsocketについては、
 ## 3. OBS websocketの設定を行う
 ```OBS連携機能を利用する```にチェックする。  
 赤枠の部分に1と同じポート番号、パスワードを入力する。  
-![image](https://github.com/dj-kata/oraja_helper/assets/61326119/077da767-c6d6-494d-96ba-850fa7b67c42)
+<img width="601" height="535" alt="image" src="https://github.com/user-attachments/assets/17376ddd-06c1-4066-858c-cd9d4b0f3147" />
 
 ```キャプチャ画像をファイルに保存する```設定については、
 - オンの場合、out/capture.pngに取得したキャプチャ画像が逐次書き込まれる(デフォルト)
 - オフの場合、オンメモリで処理される(何故かそこまで早くない & CPUによっては正しく動かない場合があります)
 という感じなので、好みに合わせて変更してください。
 
-正しく設定できていれば、メインウィンドウに戻った際に```OBS連携: OK```と表示されます。  
-![image](https://github.com/dj-kata/oraja_helper/assets/61326119/8ee427b0-d6e3-478c-9d99-d6e968484997)
+正しく設定できていれば、メインウィンドウに戻った際に```OBS Websocket: 接続中```と表示されます。  
+<img width="546" height="403" alt="image" src="https://github.com/user-attachments/assets/ad9fb9d4-4979-46a8-815b-f41273e49a44" />
 
 ## 4. ```メニューバー内File->OBS制御設定```を開く
 
 ## 5. ゲーム画面を指定する
-画面上部のシーンコレクション、シーンを指定した上でゲーム画面を取り込むために使うソース名を指定してください。  
+```アクション:監視対象ソース指定```からゲーム画面を取り込むために使うソース名を指定してください。  
 (beatorajaはゲームキャプチャではなく画面キャプチャにしないと取り込めない気がします)  
-![image](https://github.com/dj-kata/oraja_helper/assets/61326119/e7ccf86d-4de4-4d8e-bcb3-20390d61b29c)
+<img width="991" height="558" alt="image" src="https://github.com/user-attachments/assets/cc370aaf-e535-470b-8570-cf55aa88f0f5" />
 
-シーン名やソース名のコンボボックスについて、  
-たまに何も表示されないことがありますが(OBSのバグ)、
-- 再度同じシーンコレクション名やシーン名を選択する
-- OBS連携ができているのにシーンコレクションが空白になる場合は、OBS制御設定ウィンドウを一度閉じて開き直す
-
-などの対応をしてください。何度かやれば出てきます。
+以下のように追加されていればOKです。  
+<img width="991" height="525" alt="image" src="https://github.com/user-attachments/assets/aba6f078-5900-4289-b3de-c0448c51a7d1" />
 
 ## 6. 各シーンの判定用画像を登録する
-```シーン判定用画像登録```をクリックすると以下のようなウィンドウが開きます。  
-(画面サイズ2560x1440、選曲画面を設定している場合の例)  
-![image](https://github.com/dj-kata/oraja_helper/assets/61326119/34c0c082-5b42-4c34-a869-17243275f841)
+```判定条件を設定```ボタンをクリックすると以下のような設定ウィンドウが開きます。  
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/f07407a4-453a-4282-a73f-71e1612c16bf" />
 
 各シーンの判定条件を以下のように設定してください。
 - 選曲画面・プレー画面・リザルト画面のキャプチャ画像を用意しておく(beatorajaではF6キーで撮影できます)
-- ```画像読み込み```をクリックする
-- 画面上に表示される赤枠を見ながらトリミング範囲を設定する
+- ```画像ファイルを選択```をクリックし、登録中の画面に応じたキャプチャ画像を選択する
+- 画面上に表示される赤枠を見ながらトリミング範囲を設定する(マウスで選択できます)
 - ```保存```をクリックする
 
 トリミング範囲については、時間経過やプレー内容によって変化しない箇所のみとなるように選ぶとよいです。  
-(アニメーションのある背景を含んだりするとダメ)  
+アニメーションのある背景を多く含んだりすると失敗しやすいです。 
 
-判定しきい値は低いほど厳密に判定しますが、多少余裕を持たせて10ぐらいにするといいかと思います。  
+判定しきい値は低いほど厳密に判定しますが、多少余裕を持たせて7～10ぐらいにするといいかと思います。  
 大きくしすぎるとノイズの影響が増えるので注意。
 
 以下は作者の環境での設定例です。
 ### 選曲画面の設定例
-上部のターゲットスコアの部分を使っています。変えないので。  
-![image](https://github.com/dj-kata/oraja_helper/assets/61326119/9e1e1e1f-54e2-48fd-9d1d-79cf0dcba35e)
+上部のスキンセレクトなどのボタンが並んだ部分を指定しています。  
+<img width="1291" height="1026" alt="image" src="https://github.com/user-attachments/assets/f07407a4-453a-4282-a73f-71e1612c16bf" />
 
 ### プレー画面の設定例
-LIFT内の鍵盤を押す際のエフェクト(ボムやら鍵盤部分の発光やら)が出ない部分を選んでいます。  
-![image](https://github.com/dj-kata/oraja_helper/assets/61326119/b07f8512-b499-4e6c-91bc-1696c0efd1f6)
+画面下部のUI背景部分(時間経過で変化するものがない)を指定しています。  
+<img width="1297" height="1028" alt="image" src="https://github.com/user-attachments/assets/275415ef-6f03-4ece-8c80-09af9ea0da10" />
 
 ### リザルト画面の設定例
-左下のアイコン部分を使っています。(スキン:[MILLIONDOLLAR](http://masaki-zakki.blog.jp/archives/7515056.html))
+判定文字の部分を指定しています。(スキン: Starseeker)
 プレー内容によらず固定な部分を選びましょう。  
-他に選ぶとすれば```use option```や```判定詳細```の文字の部分などでしょうか。
-![image](https://github.com/dj-kata/oraja_helper/assets/61326119/29659a39-9332-4823-81e7-9128fd50acd0)
+<img width="1295" height="1028" alt="image" src="https://github.com/user-attachments/assets/e5415520-e795-4041-a66c-0c55a9b845f5" />
 
 ## 7. OBS制御設定を行う
 各画面で表示・非表示したいソースを登録することができます。  
-![image](https://github.com/dj-kata/oraja_helper/assets/61326119/9397b65e-c3d0-4b81-8f17-eb256489a030)
+<img width="778" height="215" alt="image" src="https://github.com/user-attachments/assets/002d24ab-5931-4b4c-a823-c1b397dede0a" />
