@@ -3,6 +3,7 @@
 # how to build
 ```bash
 git clone https://github.com/dj-kata/oraja_helper
+cd oraja_helper
 uv sync
 
 # build
