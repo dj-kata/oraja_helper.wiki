@@ -1,1 +1,10 @@
 メイン以外の機能などはwikiに書きます(多分)
+
+# how to build
+```bash
+git clone https://github.com/dj-kata/oraja_helper
+uv sync
+make
+```
+
+note: Windows-versioned uv is required. Please check  uv path in Makefile.
