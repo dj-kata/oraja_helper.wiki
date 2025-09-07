@@ -69,16 +69,16 @@ OBSwebsocketについては、
 以下は作者の環境での設定例です。
 ### 選曲画面の設定例
 上部のスキンセレクトなどのボタンが並んだ部分を指定しています。  
-<img width="1291" height="1026" alt="image" src="https://github.com/user-attachments/assets/f07407a4-453a-4282-a73f-71e1612c16bf" />
+<img width="1292" alt="image" src="https://github.com/user-attachments/assets/3883f4f8-6090-4562-9dd3-bf8c2d32c2a6" />
 
 ### プレー画面の設定例
 画面下部のUI背景部分(時間経過で変化するものがない)を指定しています。  
-<img width="1297" height="1028" alt="image" src="https://github.com/user-attachments/assets/275415ef-6f03-4ece-8c80-09af9ea0da10" />
+<img width="1297" alt="image" src="https://github.com/user-attachments/assets/275415ef-6f03-4ece-8c80-09af9ea0da10" />
 
 ### リザルト画面の設定例
 判定文字の部分を指定しています。(スキン: Starseeker)
 プレー内容によらず固定な部分を選びましょう。  
-<img width="1295" height="1028" alt="image" src="https://github.com/user-attachments/assets/e5415520-e795-4041-a66c-0c55a9b845f5" />
+<img width="1295" alt="image" src="https://github.com/user-attachments/assets/e5415520-e795-4041-a66c-0c55a9b845f5" />
 
 ## 7. OBS制御設定を行う
 各画面で表示・非表示したいソースを登録することができます。  
